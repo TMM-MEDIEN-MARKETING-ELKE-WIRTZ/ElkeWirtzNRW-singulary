@@ -1,0 +1,18 @@
+{
+  "name": "Singulary",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [
+    3000
+  ],
+  "portsAttributes": {
+    "3000": {
+      "label": "Singulary",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "docker compose config --quiet && docker compose build",
+  "postStartCommand": "SESSION_SECRET=$(openssl rand -hex 32) docker compose up -d"
+}
