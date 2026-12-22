@@ -5,6 +5,8 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
 COPY apps/server/package.json apps/server/package.json
 COPY apps/web/package.json apps/web/package.json
 COPY packages/shared/package.json packages/shared/package.json
+COPY packages/agent/package.json packages/agent/package.json
+COPY packages/inference/package.json packages/inference/package.json
 RUN pnpm install --frozen-lockfile
 
 FROM deps AS build
